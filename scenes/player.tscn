@@ -1,0 +1,106 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtonq08rd3i1v"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
+radius = 1.0
+height = 4.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3vyb7"]
+radius = 1.0
+height = 4.0
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_u8vuu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("CapsuleMesh_3vyb7")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.34871, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+target_position = Vector3(0, -8, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Inventory" type="Label" parent="CanvasLayer"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 96.0
+offset_bottom = 39.0
+theme_override_font_sizes/font_size = 16
+text = "Inventory
+"
+
+[node name="Brick" type="Label" parent="CanvasLayer"]
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 71.0
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 14
+text = "Brick: 0
+"
+
+[node name="Diamond" type="Label" parent="CanvasLayer"]
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 107.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 14
+text = "Diamond: 0"
+
+[node name="Dirt" type="Label" parent="CanvasLayer"]
+offset_left = 10.0
+offset_top = 70.0
+offset_right = 71.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 14
+text = "Dirt: 0
+"
+
+[node name="Grass" type="Label" parent="CanvasLayer"]
+offset_left = 10.0
+offset_top = 90.0
+offset_right = 79.0
+offset_bottom = 119.0
+theme_override_font_sizes/font_size = 14
+text = "Grass: 0
+"
+
+[node name="Selected" type="Label" parent="CanvasLayer"]
+offset_left = 526.0
+offset_top = 600.0
+offset_right = 717.0
+offset_bottom = 633.0
+theme_override_font_sizes/font_size = 18
+text = "Selected: None"
+
+[node name="Recipes" type="Label" parent="CanvasLayer"]
+offset_left = 10.0
+offset_top = 120.0
+offset_right = 74.0
+offset_bottom = 143.0
+theme_override_font_sizes/font_size = 16
+text = "Recipes:"
+
+[node name="Recipe1" type="Label" parent="CanvasLayer"]
+offset_left = 10.0
+offset_top = 140.0
+offset_right = 204.0
+offset_bottom = 163.0
+theme_override_font_sizes/font_size = 14
+text = "3 Grass -> 2 Diamond"
+
+[node name="Recipe2" type="Label" parent="CanvasLayer"]
+offset_left = 10.0
+offset_top = 160.0
+offset_right = 204.0
+offset_bottom = 183.0
+theme_override_font_sizes/font_size = 14
+text = "2 Brick -> 4 Grass"
